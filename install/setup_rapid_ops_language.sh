@@ -32,18 +32,18 @@ else
     exit 1
 fi
 
-echo "[1/6] Installing system dependencies..."
+echo "[1/7] Installing system dependencies..."
 $INSTALL_CMD git python3 python3-pip curl wget || true
 
 # Anki installation (best-effort)
-echo "[2/6] Installing Anki (if available)..."
+echo "[2/7] Installing Anki (if available)..."
 if [[ "$PKG_MGR" == "dnf" ]]; then
     sudo dnf install -y anki || echo "Anki package not found in repos. Install Flatpak version or download from apps.ankiweb.net"
 elif [[ "$PKG_MGR" == "apt" ]]; then
     sudo apt install -y anki || echo "Anki package not found. Install Flatpak or official package."
 fi
 
-echo "[3/6] Cloning or updating repository..."
+echo "[3/7] Cloning or updating repository..."
 if [[ -d "$INSTALL_DIR" ]]; then
     echo "Directory exists. Pulling latest..."
     cd "$INSTALL_DIR"
@@ -54,17 +54,20 @@ fi
 
 cd "$INSTALL_DIR"
 
-echo "[4/6] Preparing Anki deck directory..."
+echo "[4/7] Installing Python UI dependencies..."
+python3 -m pip install --user -r requirements.txt || echo "Pip install had issues — you can run it manually later"
+
+echo "[5/7] Preparing Anki deck directory..."
 mkdir -p "$ANKI_DECKS_DIR"
 cp -v languages/arabic/anki/*.tsv "$ANKI_DECKS_DIR/" 2>/dev/null || true
 cp -v languages/farsi/anki/*.tsv "$ANKI_DECKS_DIR/" 2>/dev/null || true
 
-echo "[5/6] Creating convenience launcher..."
-LAUNCHER="$HOME/.local/bin/rapid-ops"
+echo "[6/7] Creating convenience launchers..."
 mkdir -p "$HOME/.local/bin"
-cat > "$LAUNCHER" << 'EOF'
+
+# Materials launcher
+cat > "$HOME/.local/bin/rapid-ops" << 'EOF'
 #!/usr/bin/env bash
-# Quick launcher for Rapid Ops Language materials
 INSTALL_DIR="$HOME/rapid-ops-language"
 cd "$INSTALL_DIR" || exit 1
 echo "Rapid Ops Language"
@@ -72,35 +75,42 @@ echo "==================="
 echo "Materials: $INSTALL_DIR"
 echo "Anki decks: $HOME/AnkiDecks/RapidOpsLanguage"
 echo
+echo "Launch UI:          rapid-ops-ui"
 echo "Open README:        xdg-open README.md 2>/dev/null || cat README.md"
-echo "Open Anki guide:    xdg-open ANKI_AND_AUDIO_GUIDE.md 2>/dev/null || cat ANKI_AND_AUDIO_GUIDE.md"
 echo "Arabic top list:    xdg-open languages/arabic/top-200.md 2>/dev/null || less languages/arabic/top-200.md"
-echo "Farsi top list:     xdg-open languages/farsi/top-200.md 2>/dev/null || less languages/farsi/top-200.md"
-echo
-echo "To import Anki decks: Open Anki → File → Import → select files from $HOME/AnkiDecks/RapidOpsLanguage"
 EOF
-chmod +x "$LAUNCHER"
+chmod +x "$HOME/.local/bin/rapid-ops"
 
-# Ensure ~/.local/bin is in PATH for this session and future
+# UI launcher
+cat > "$HOME/.local/bin/rapid-ops-ui" << 'EOF'
+#!/usr/bin/env bash
+INSTALL_DIR="$HOME/rapid-ops-language"
+cd "$INSTALL_DIR" || exit 1
+echo "Starting Rapid Ops Language UI..."
+echo "Open http://localhost:8501 in your browser"
+python3 -m streamlit run app.py --server.headless true --server.port 8501
+EOF
+chmod +x "$HOME/.local/bin/rapid-ops-ui"
+
+# Ensure ~/.local/bin is in PATH
 if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
     echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc"
     export PATH="$HOME/.local/bin:$PATH"
 fi
 
-echo "[6/6] Installation complete."
+echo "[7/7] Installation complete."
 echo
 echo "============================================"
 echo "Rapid Ops Language is ready."
 echo "============================================"
 echo "Install location : $INSTALL_DIR"
 echo "Anki decks      : $ANKI_DECKS_DIR"
-echo "Quick command   : rapid-ops"
+echo "Materials cmd   : rapid-ops"
+echo "UI command      : rapid-ops-ui"
 echo
 echo "Next steps inside this Qube:"
-echo "  1. Run: rapid-ops"
-echo "  2. Open Anki and import the .tsv files from $ANKI_DECKS_DIR"
-echo "  3. Follow ANKI_AND_AUDIO_GUIDE.md for audio + reading setup"
-echo "  4. Begin with Arabic or Farsi top-200 list"
+echo "  1. Run: rapid-ops-ui    (opens local minimalist interface)"
+echo "  2. Import Anki decks from $ANKI_DECKS_DIR"
+echo "  3. Start speaking practice immediately"
 echo
-echo "For Qubes: This AppVM now has the materials in persistent /home storage."
-echo "You can shut down and restart the Qube safely."
+echo "For Qubes: All data is in persistent /home storage."
