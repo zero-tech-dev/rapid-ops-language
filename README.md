@@ -2,51 +2,56 @@
 
 **Rapid foreign language acquisition using high-frequency vocabulary and operational techniques.**
 
-This repository implements a practical system for learning languages fast, drawing on the methods used in special operations and intelligence language training (intensive frequency-first immersion, contextual practice, and mission-relevant language). The core idea is simple and proven: a small set of the highest-frequency words and structures covers a large percentage of real-world communication. Master those first.
+Built to match or exceed the speed of the best accelerated methods used by the intelligence community and special operations: frequency-first vocabulary, heavy production, contextual operational language, script literacy, and immediate audio integration.
 
 ## Core Principles
 
-1. **Frequency First** — The top 500–2,000 words in any language account for the majority of everyday and operational speech. We prioritize these ruthlessly.
-2. **High-Value Operational Language** — Focus on words and phrases that matter in real situations: movement, time, people, needs, security, medical, directions, transactions.
-3. **Contextual Practice** — Words are learned in short, useful sentences and scenarios, not isolation.
-4. **Active Recall & Spaced Repetition** — Structure supports Anki-style or simple review systems.
-5. **Speaking from Day One** — Listening and production are prioritized over passive grammar study.
+1. **Frequency First** — Highest-utility words cover the majority of real communication. Master them ruthlessly.
+2. **High-Value Operational Language** — Movement, security, ID, medical, needs, transactions, rapport.
+3. **Contextual Practice** — Every word in useful sentences and scenarios.
+4. **Active Recall + Spaced Repetition** — Anki-ready decks included.
+5. **Speaking + Reading from Day One** — Real script + transliteration + audio guidance.
+6. **Audio Integration** — Structured for Forvo, TTS, and Anki audio playback.
 
 ## What This Is Not
 
-This is not a complete grammar course or a replacement for immersion. It is a high-leverage accelerator: the fastest path to basic operational proficiency so you can start using the language while continuing to deepen it.
+This is not a slow academic grammar course. It is a high-leverage accelerator designed for operational proficiency as fast as possible.
 
 ## Repository Structure
 
 ```
 languages/
-  arabic/               # MSA high-value lists + modules
-  farsi/                # Persian high-value lists + modules (Dari-compatible)
-  spanish/
-    top-500.md
+  arabic/
+    top-200.md
+    modules/          # movement, security, medical, transactions
+    anki/             # arabic-core.tsv (import into Anki)
+  farsi/
+    top-200.md
     modules/
+    anki/             # farsi-core.tsv
+ANKI_AND_AUDIO_GUIDE.md
 methodology.md
 templates/
 ```
 
-## Getting Started
+## Getting Started (Deployable Today)
 
-1. Pick a target language (Arabic and Farsi currently have the strongest operational packs).
-2. Work through the top high-value words in context.
-3. Practice the thematic modules (movement, security/ID, etc.).
-4. Use spaced repetition on the words and sentences you miss.
-5. Add real listening and speaking as soon as possible.
+1. Read `ANKI_AND_AUDIO_GUIDE.md`.
+2. Download and import the Anki TSV for Arabic or Farsi.
+3. Work the top-200 list while speaking every sentence and reading the script.
+4. Run the thematic modules.
+5. Use Forvo or TTS for audio on every new item.
+6. Daily 30–60 min routine: Anki + speaking + reading + one module + short listening.
 
 ## Status
 
-- Methodology and structure: ready
-- **Arabic (MSA)**: top-200 high-value list + movement & security modules — deployable starter
-- **Farsi (Persian)**: top-200 high-value list + movement & security modules — deployable starter (Dari-compatible)
-- Spanish: starter list
-- Additional languages and modules: expandable on demand
+- Full methodology + Anki/audio/reading guide: ready
+- **Arabic (MSA)**: top-200 + 4 operational modules + Anki deck — deployable
+- **Farsi (Persian / Dari-compatible)**: top-200 + 4 operational modules + Anki deck — deployable
+- Expandable to top 500+ and additional modules on demand
 
-**Priority languages for SOF/Intel tempo**: Arabic and Farsi packs are live and ready for immediate use.
+**This is now a complete starter system for high-tempo Arabic and Farsi proficiency.**
 
 ---
 
-**High importance project.** Build operational proficiency as fast as possible.
+**High importance.** Start with the Anki decks and the top-200 lists today.
