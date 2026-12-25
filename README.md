@@ -4,6 +4,20 @@
 
 Built to match or exceed the speed of the best accelerated methods used by the intelligence community and special operations: frequency-first vocabulary, heavy production, contextual operational language, script literacy, and immediate audio integration.
 
+## Automated Install (Qubes OS Dedicated Qube or Linux)
+
+Inside your target AppVM or machine:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/zero-tech-dev/rapid-ops-language/main/install/setup_rapid_ops_language.sh -o setup.sh
+chmod +x setup.sh
+./setup.sh
+```
+
+This installs dependencies, clones the materials to `~/rapid-ops-language`, prepares Anki decks, and adds a `rapid-ops` command.
+
+See `install/README.md` for details.
+
 ## Core Principles
 
 1. **Frequency First** — Highest-utility words cover the majority of real communication. Master them ruthlessly.
@@ -29,6 +43,7 @@ languages/
     top-200.md
     modules/
     anki/             # farsi-core.tsv
+install/              # Automated setup script
 ANKI_AND_AUDIO_GUIDE.md
 methodology.md
 templates/
@@ -36,22 +51,23 @@ templates/
 
 ## Getting Started (Deployable Today)
 
-1. Read `ANKI_AND_AUDIO_GUIDE.md`.
-2. Download and import the Anki TSV for Arabic or Farsi.
-3. Work the top-200 list while speaking every sentence and reading the script.
-4. Run the thematic modules.
-5. Use Forvo or TTS for audio on every new item.
-6. Daily 30–60 min routine: Anki + speaking + reading + one module + short listening.
+1. Run the installer above (or clone manually).
+2. Read `ANKI_AND_AUDIO_GUIDE.md`.
+3. Import the Anki TSV decks.
+4. Work the top-200 list while speaking every sentence and reading the script.
+5. Run the thematic modules.
+6. Use Forvo or TTS for audio on every new item.
+7. Daily 30–60 min routine: Anki + speaking + reading + one module + short listening.
 
 ## Status
 
-- Full methodology + Anki/audio/reading guide: ready
+- Full methodology + Anki/audio/reading guide + automated installer: ready
 - **Arabic (MSA)**: top-200 + 4 operational modules + Anki deck — deployable
 - **Farsi (Persian / Dari-compatible)**: top-200 + 4 operational modules + Anki deck — deployable
 - Expandable to top 500+ and additional modules on demand
 
-**This is now a complete starter system for high-tempo Arabic and Farsi proficiency.**
+**This is now a complete starter system for high-tempo Arabic and Farsi proficiency, with one-command install for a dedicated Qube.**
 
 ---
 
-**High importance.** Start with the Anki decks and the top-200 lists today.
+**High importance.** Run the installer and start today.
