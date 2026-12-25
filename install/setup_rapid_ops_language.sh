@@ -57,8 +57,8 @@ fi
 # Start Ollama service in background if not running
 if ! pgrep -x "ollama" > /dev/null; then
     echo "Starting Ollama service..."
-    ollama serve > /dev/null 2>&1 &
-    sleep 3
+    nohup ollama serve > /tmp/ollama.log 2>&1 &
+    sleep 4
 fi
 
 echo "[4/8] Pulling small dedicated language model ($MODEL_NAME)..."
@@ -91,38 +91,47 @@ mkdir -p "$HOME/.local/bin"
 cat > "$HOME/.local/bin/rapid-ops" << 'EOF'
 #!/usr/bin/env bash
 INSTALL_DIR="$HOME/rapid-ops-language"
-cd "$INSTALL_DIR" || exit 1
+cd "$INSTALL_DIR" || { echo "Install dir missing: $INSTALL_DIR"; exit 1; }
 echo "Rapid Ops Language"
 echo "==================="
 echo "Materials: $INSTALL_DIR"
 echo "Anki decks: $HOME/AnkiDecks/RapidOpsLanguage"
 echo "Local AI: Ollama + llama3.2:3b"
 echo
-echo "Launch UI:          rapid-ops-ui"
-echo "Open README:        xdg-open README.md 2>/dev/null || cat README.md"
+echo "Launch UI:  rapid-ops-ui   (or full path below if command not found)"
+echo "Full path:  $HOME/.local/bin/rapid-ops-ui"
 EOF
 chmod +x "$HOME/.local/bin/rapid-ops"
 
-# UI launcher
+# UI launcher (more robust)
 cat > "$HOME/.local/bin/rapid-ops-ui" << 'EOF'
 #!/usr/bin/env bash
+set -e
 INSTALL_DIR="$HOME/rapid-ops-language"
-cd "$INSTALL_DIR" || exit 1
+cd "$INSTALL_DIR" || { echo "ERROR: Cannot find $INSTALL_DIR"; exit 1; }
+
 # Ensure Ollama is running
-if ! pgrep -x "ollama" > /dev/null; then
-    ollama serve > /dev/null 2>&1 &
-    sleep 2
+if ! pgrep -f "ollama serve" > /dev/null 2>&1; then
+    echo "Starting Ollama..."
+    nohup ollama serve > /tmp/ollama.log 2>&1 &
+    sleep 3
 fi
+
 echo "Starting Rapid Ops Language UI (with local AI)..."
 echo "Open http://localhost:8501 in your browser"
-python3 -m streamlit run app.py --server.headless true --server.port 8501
+echo "Press Ctrl+C to stop."
+exec python3 -m streamlit run app.py --server.headless true --server.port 8501 --server.address 127.0.0.1
 EOF
 chmod +x "$HOME/.local/bin/rapid-ops-ui"
 
-# Ensure ~/.local/bin is in PATH
-if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
+# Ensure ~/.local/bin is in PATH for future shells
+if ! grep -q '.local/bin' "$HOME/.bashrc" 2>/dev/null; then
     echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc"
-    export PATH="$HOME/.local/bin:$PATH"
+fi
+
+# Also add to .profile for login shells
+if [[ -f "$HOME/.profile" ]] && ! grep -q '.local/bin' "$HOME/.profile" 2>/dev/null; then
+    echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.profile"
 fi
 
 echo
@@ -132,14 +141,12 @@ echo "============================================"
 echo "Install location : $INSTALL_DIR"
 echo "Anki decks      : $ANKI_DECKS_DIR"
 echo "Local AI model  : $MODEL_NAME (offline)"
-echo "Materials cmd   : rapid-ops"
-echo "UI + AI command : rapid-ops-ui"
 echo
-echo "Next steps inside this Qube:"
-echo "  1. Run: rapid-ops-ui"
-echo "  2. Open http://localhost:8501"
-echo "  3. Go to 'AI Practice' and start speaking"
-echo "  4. Import Anki decks from $ANKI_DECKS_DIR"
+echo "IMPORTANT — if 'rapid-ops-ui' is not found:"
+echo "  Option A (new terminal):  close this terminal and open a new one, then run rapid-ops-ui"
+echo "  Option B (this terminal): source ~/.bashrc"
+echo "  Option C (always works):  $HOME/.local/bin/rapid-ops-ui"
 echo
-echo "Everything is local. No data leaves this machine after the one-time model download."
-echo "For Qubes: All data persists in /home."
+echo "Then open http://localhost:8501"
+echo
+echo "Everything is local after the one-time model download."
