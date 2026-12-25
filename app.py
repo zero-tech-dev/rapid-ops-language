@@ -10,13 +10,13 @@ except ImportError:
 
 st.set_page_config(
     page_title="Rapid Ops Language",
-    page_icon="📖",
+    page_icon=":book:",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
 BASE = Path(__file__).parent
-MODEL_NAME = "llama3.2:3b"  # Small, fast, local model dedicated to this app
+MODEL_NAME = "llama3.2:3b"
 
 def load_md(path):
     full = BASE / path
@@ -62,7 +62,7 @@ if page == "Home":
     **Frequency-first operational language training** for Arabic and Farsi.  
     Local AI tutor included for conversational practice and corrections.
     
-    ### Daily Protocol (30–60 min)
+    ### Daily Protocol (30-60 min)
     1. Anki review with audio
     2. Speak every new sentence out loud
     3. AI Practice session (conversation + corrections)
@@ -72,12 +72,12 @@ if page == "Home":
     st.info("Use the sidebar. All AI runs 100% locally via Ollama.")
 
 elif page == "Study Lists":
-    st.title(f"{lang} — High-Value Lists")
+    st.title(f"{lang} - High-Value Lists")
     content = load_md(f"languages/{lang_key}/top-200.md")
     st.markdown(content)
 
 elif page == "Modules":
-    st.title(f"{lang} — Operational Modules")
+    st.title(f"{lang} - Operational Modules")
     modules = list_modules(lang_key)
     if modules:
         choice = st.selectbox("Select module", modules)
@@ -88,7 +88,7 @@ elif page == "Modules":
         st.warning("No modules found.")
 
 elif page == "Dialogues":
-    st.title(f"{lang} — Operational Dialogues")
+    st.title(f"{lang} - Operational Dialogues")
     content = load_md(f"languages/{lang_key}/dialogues.md")
     st.markdown(content)
 
@@ -98,33 +98,28 @@ elif page == "Practice Quiz":
     if lang_key == "arabic":
         st.markdown("**English:** Where is the place?")
         with st.expander("Show Arabic"):
-            st.markdown("**أين المكان؟**  
-            *ayna al-makān?*")
+            st.markdown("**ayn al-makan?**\n\n*ayna al-makan?*")
         st.markdown("**English:** I need help.")
         with st.expander("Show Arabic"):
-            st.markdown("**أحتاج مساعدة.**  
-            *aḥtāj musāʿada.*")
+            st.markdown("**ahtaj musa'ada.**\n\n*ahtaj musa'ada.*")
     else:
         st.markdown("**English:** Where are you going?")
         with st.expander("Show Farsi"):
-            st.markdown("**کجا می‌روی؟**  
-            *kojā miravi?*")
+            st.markdown("**koja miravi?**\n\n*koja miravi?*")
         st.markdown("**English:** I need help.")
         with st.expander("Show Farsi"):
-            st.markdown("**من کمک می‌خواهم.**  
-            *man komak mikhāham.*")
+            st.markdown("**man komak mikhaham.**\n\n*man komak mikhaham.*")
 
 elif page == "AI Practice":
-    st.title(f"Local AI Tutor — {lang}")
+    st.title(f"Local AI Tutor - {lang}")
     st.caption("100% offline. Small dedicated model running via Ollama.")
 
     if not OLLAMA_AVAILABLE:
-        st.error("Ollama Python client not installed. Re-run the setup script.")
+        st.error("Ollama Python client not installed. Re-run the setup script or install with: pip install ollama")
     else:
         if "messages" not in st.session_state:
             st.session_state.messages = []
 
-        # Display chat history
         for msg in st.session_state.messages:
             with st.chat_message(msg["role"]):
                 st.markdown(msg["content"])
@@ -148,7 +143,7 @@ elif page == "AI Practice":
                         st.markdown(reply)
                         st.session_state.messages.append({"role": "assistant", "content": reply})
                     except Exception as e:
-                        st.error(f"Local model error: {e}\n\nMake sure Ollama is running and the model is pulled (the installer does this).")
+                        st.error(f"Local model error: {e}\n\nMake sure Ollama is running and the model is pulled.")
 
         if st.button("Clear conversation"):
             st.session_state.messages = []
