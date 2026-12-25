@@ -20,31 +20,32 @@ This is not a complete grammar course or a replacement for immersion. It is a hi
 
 ```
 languages/
+  arabic/               # MSA high-value lists + modules
+  farsi/                # Persian high-value lists + modules (Dari-compatible)
   spanish/
-    top-500.md          # Highest-value words with examples
-    modules/            # Thematic practice (movement, security, medical, etc.)
-  arabic/
-  russian/
-  ...
-methodology.md          # Detailed method and sources
-templates/              # Templates for adding new languages or modules
+    top-500.md
+    modules/
+methodology.md
+templates/
 ```
 
 ## Getting Started
 
-1. Pick a target language.
-2. Work through the top 500 high-value words in context.
-3. Practice the thematic modules.
+1. Pick a target language (Arabic and Farsi currently have the strongest operational packs).
+2. Work through the top high-value words in context.
+3. Practice the thematic modules (movement, security/ID, etc.).
 4. Use spaced repetition on the words and sentences you miss.
 5. Add real listening and speaking as soon as possible.
 
 ## Status
 
 - Methodology and structure: ready
-- Initial language packs: in progress
-- First target languages: Spanish, Arabic, Russian, Mandarin (expand as needed)
+- **Arabic (MSA)**: top-200 high-value list + movement & security modules — deployable starter
+- **Farsi (Persian)**: top-200 high-value list + movement & security modules — deployable starter (Dari-compatible)
+- Spanish: starter list
+- Additional languages and modules: expandable on demand
 
-Contributions and language packs welcome. The goal is practical speed, not academic completeness.
+**Priority languages for SOF/Intel tempo**: Arabic and Farsi packs are live and ready for immediate use.
 
 ---
 
